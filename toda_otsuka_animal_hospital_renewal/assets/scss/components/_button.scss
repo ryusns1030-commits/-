@@ -1,0 +1,40 @@
+@use "../abstracts/tokens" as t;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color .2s, color .2s, box-shadow .2s;
+
+  &--primary {
+    background: var(--c-main);
+    color: #fff;
+    box-shadow: var(--shadow-s);
+    &:hover { background: var(--c-main-dark); }
+  }
+  &--outline {
+    background: #fff;
+    color: var(--c-main-dark);
+    border: 2px solid var(--c-main);
+    &:hover { background: var(--c-sub); }
+  }
+  &--sub {
+    background: var(--c-sub);
+    color: var(--c-main-dark);
+    &:hover { filter: brightness(0.97); }
+  }
+  &--block { display: flex; width: 100%; }
+  &--sm { min-height: 44px; padding: 8px 18px; font-size: 0.9375rem; }
+
+  &__icon { width: 20px; height: 20px; flex-shrink: 0; }
+  &__arrow::after { content: "→"; }
+}

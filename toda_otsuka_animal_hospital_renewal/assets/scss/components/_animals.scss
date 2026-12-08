@@ -1,0 +1,45 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+
+.animals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  @include m.mq(md) { gap: 16px; }
+  @include m.mq(lg) { grid-template-columns: repeat(6, 1fr); }
+  &--2 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 560px;
+    margin-inline: auto;
+    @include m.mq(lg) { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 8px 16px;
+    border-radius: t.$radius-l;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-align: center;
+    line-height: 1.4;
+    @include m.mq(md) { padding: 26px 12px 22px; font-size: 1.0625rem; }
+  }
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--c-sub);
+    color: var(--c-main-dark);
+    @include m.mq(md) { width: 80px; height: 80px; }
+    svg { width: 60%; height: 60%; }
+  }
+  &--2 &__icon { width: 88px; height: 88px; @include m.mq(md) { width: 110px; height: 110px; } }
+  &--2 &__item { font-size: 1.125rem; }
+}

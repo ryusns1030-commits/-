@@ -1,0 +1,43 @@
+// ===== Design tokens =====
+// 院ごとのテーマカラー。キーを増やせば院を追加できる。
+$themes: (
+  common: (
+    main: #3d7fb3,
+    main-dark: #2c6390,
+    sub: #e6f0f8,
+    bg: #f7f9fb,
+    text: #2b3a45,
+    accent: #c9658b,
+  ),
+  toda: (
+    main: #3a84ba,      // 既存ブルー #438FC5 をコントラスト確保のため僅かに濃く
+    main-dark: #2a6894,
+    sub: #dceef9,
+    bg: #f6fafd,
+    text: #263d4d,
+    accent: #3a84ba,
+  ),
+  otsuka: (
+    main: #c25a82,      // 既存ピンク #D9789C を白文字が読める濃さに調整
+    main-dark: #a2446a,
+    sub: #f7dde7,
+    bg: #fff7fa,
+    text: #49383f,
+    accent: #c25a82,
+  ),
+);
+
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+$radius-s: 8px;
+$radius-m: 14px;
+$radius-l: 22px;
+$header-h: 64px;
+$cta-h: 64px;
+$container: 1120px;
+$font-base: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;

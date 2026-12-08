@@ -1,0 +1,40 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+
+:root {
+  --c-white: #fff;
+  --c-line: #e3e8ec;
+  --c-muted: #5d6b75;
+  --c-closed: #b0465a;
+  --shadow: 0 6px 24px rgb(30 50 70 / 8%);
+  --shadow-s: 0 2px 10px rgb(30 50 70 / 7%);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(#{t.$header-h} + 16px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  font-family: t.$font-base;
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  color: var(--c-text);
+  background: var(--c-white);
+  font-feature-settings: "palt" 0;
+  overflow-x: hidden;
+  padding-bottom: t.$cta-h; // 固定CTA分（SPのみ）
+  @include m.mq(lg) { padding-bottom: 0; font-size: 1.0625rem; }
+}
+body.is-menu-open { overflow: hidden; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible { @include m.focus-ring; }
+
+.u-visually-hidden { @include m.visually-hidden; }
+.u-nowrap { white-space: nowrap; }
+.u-br-sp { @include m.mq(md) { display: none; } }
+
+.skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 1000;
+  padding: 8px 16px; background: var(--c-main); color: #fff; border-radius: t.$radius-s;
+  &:focus { top: 8px; }
+}

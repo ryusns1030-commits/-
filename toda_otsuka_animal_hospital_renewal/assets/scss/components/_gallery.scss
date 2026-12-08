@@ -1,0 +1,45 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+
+.gallery {
+  display: grid;
+  gap: 20px;
+  @include m.mq(md) { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @include m.mq(lg) { grid-template-columns: repeat(3, 1fr); }
+  &--4 { @include m.mq(lg) { grid-template-columns: repeat(2, 1fr); } }
+
+  &__item {
+    background: #fff;
+    border-radius: t.$radius-l;
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+  }
+  &__media {
+    aspect-ratio: 4 / 3;
+    background: var(--c-bg);
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  &__body { padding: 16px 18px 20px; }
+  &__title { font-size: 1.0625rem; margin-bottom: 4px; }
+  &__text { font-size: 0.875rem; color: var(--c-muted); }
+}
+
+// 画像が未配置のときの代替表示（JSが .is-missing を付与）
+.is-missing {
+  position: relative;
+  background: repeating-linear-gradient(-45deg, #f2f5f7, #f2f5f7 12px, #eaeef1 12px, #eaeef1 24px) !important;
+  img { visibility: hidden; }
+  &::after {
+    content: "写真：" attr(data-src-label);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #6b7a85;
+    line-height: 1.5;
+  }
+}

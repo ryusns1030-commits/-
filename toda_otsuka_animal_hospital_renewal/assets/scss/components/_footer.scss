@@ -1,0 +1,47 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+
+.footer {
+  background: #2d3a43;
+  color: #e9eef2;
+  padding: 48px 0 28px;
+  font-size: 0.875rem;
+  @include m.mq(md) { padding-top: 64px; }
+
+  a { color: inherit; }
+  &__grid {
+    display: grid;
+    gap: 28px;
+    @include m.mq(md) { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  }
+  &__clinic {
+    padding: 20px;
+    border-radius: t.$radius-m;
+    background: rgb(255 255 255 / 5%);
+    border-top: 4px solid var(--c-main);
+  }
+  &__name { font-size: 1.125rem; margin-bottom: 8px; color: #fff; }
+  &__dl {
+    display: grid; gap: 4px;
+    div { display: grid; grid-template-columns: 3.5em 1fr; gap: 8px; }
+    dt { color: #a9b6bf; }
+  }
+  &__hours { margin-top: 10px; color: #cfd8de; font-size: 0.8125rem; line-height: 1.7; }
+  &__link { margin-top: 12px; display: inline-block; font-weight: 700; }
+  &__nav {
+    margin-top: 32px;
+    display: flex; flex-wrap: wrap; gap: 8px 20px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+  }
+  &__note {
+    margin-top: 24px;
+    padding: 12px 14px;
+    border-radius: t.$radius-s;
+    background: rgb(0 0 0 / 22%);
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: #ffe08a;
+  }
+  &__copy { margin-top: 16px; font-size: 0.75rem; color: #a9b6bf; }
+}

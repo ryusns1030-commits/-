@@ -1,0 +1,45 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+
+.news {
+  background: #fff;
+  border-radius: t.$radius-l;
+  border: 1px solid var(--c-line);
+  overflow: hidden;
+
+  &__head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 20px;
+    background: var(--c-sub);
+    color: var(--c-main-dark);
+    font-weight: 700;
+    font-size: 1rem;
+    &::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c-main); }
+  }
+  &__list { padding: 4px 20px; }
+  &__item {
+    display: grid;
+    gap: 2px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--c-line);
+    &:last-child { border-bottom: 0; }
+    @include m.mq(md) { grid-template-columns: 8.5em 1fr; gap: 16px; }
+  }
+  &__date { font-size: 0.875rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  &__text { font-size: 0.9375rem; }
+}
+
+// 未取得の内容（既存サイトから転記予定）を示すボックス
+.pending {
+  padding: 18px 20px;
+  border: 2px dashed #c8d0d6;
+  border-radius: t.$radius-m;
+  background: repeating-linear-gradient(-45deg, #fafbfc, #fafbfc 10px, #f4f6f8 10px, #f4f6f8 20px);
+  color: var(--c-muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  &__label {
+    display: inline-block; margin-bottom: 4px; padding: 1px 10px; border-radius: 999px;
+    background: #5d6b75; color: #fff; font-size: 0.6875rem; font-weight: 700; letter-spacing: .08em;
+  }
+}

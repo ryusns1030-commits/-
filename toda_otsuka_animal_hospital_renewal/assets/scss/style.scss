@@ -1,0 +1,24 @@
+// =====================================================
+// 戸田動物病院・大塚犬猫病院 リニューアル提案用 試作サイト
+// Entry: npx sass assets/scss/style.scss assets/css/style.css
+// =====================================================
+@use "base/reset";
+@use "themes/themes";
+@use "base/base";
+@use "layout/layout";
+@use "components/proto-banner";
+@use "components/header";
+@use "components/button";
+@use "components/section-head";
+@use "components/hero";
+@use "components/card";
+@use "components/notice";
+@use "components/animals";
+@use "components/hours";
+@use "components/greeting";
+@use "components/gallery";
+@use "components/access";
+@use "components/misc";
+@use "components/cta-bar";
+@use "components/dialog";
+@use "components/footer";

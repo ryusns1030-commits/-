@@ -1,0 +1,28 @@
+@use "../abstracts/tokens" as t;
+
+// 試作サイト用：電話発信前の案内ダイアログ
+.proto-dialog {
+  width: min(92vw, 420px);
+  padding: 0;
+  border: 0;
+  border-radius: t.$radius-l;
+  color: var(--c-text);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
+  &::backdrop { background: rgb(20 30 40 / 55%); }
+
+  &__inner { padding: 28px 24px 24px; text-align: center; }
+  &__badge {
+    display: inline-block; padding: 2px 12px; border-radius: 999px;
+    background: #33393e; color: #ffe08a; font-size: 0.75rem; font-weight: 700; margin-bottom: 12px;
+  }
+  &__title { font-size: 1.125rem; line-height: 1.6; margin-bottom: 10px; }
+  &__text { font-size: 0.875rem; color: var(--c-muted); line-height: 1.8; }
+  &__tel {
+    margin: 16px 0 20px;
+    padding: 12px;
+    border-radius: t.$radius-m;
+    background: var(--c-bg);
+    font-size: 0.875rem;
+    strong { display: block; font-size: 1.5rem; color: var(--c-main-dark); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  }
+}

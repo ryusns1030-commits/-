@@ -1,0 +1,25 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+
+.l-container {
+  width: 100%;
+  max-width: t.$container + 40px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @include m.mq(md) { padding-inline: 32px; }
+}
+
+.l-section {
+  padding-block: 56px;
+  @include m.mq(md) { padding-block: 88px; }
+  &--tint { background: var(--c-bg); }
+}
+
+.l-grid {
+  display: grid;
+  gap: 20px;
+  @include m.mq(md) {
+    &--2 { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    &--3 { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  }
+}

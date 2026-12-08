@@ -1,0 +1,31 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+
+// 共通トップ：診療について
+.policy {
+  &__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  &__note { margin-top: 14px; font-size: 0.8125rem; color: var(--c-muted); }
+}
+
+// アイコン付きの特長リスト
+.points {
+  display: grid;
+  gap: 12px;
+  @include m.mq(md) { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  &__item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 20px;
+    border-radius: t.$radius-l;
+    background: #fff;
+    border: 1px solid var(--c-line);
+  }
+  &__icon {
+    flex-shrink: 0; display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--c-sub); color: var(--c-main-dark);
+    svg { width: 24px; height: 24px; }
+  }
+  &__title { font-size: 1rem; line-height: 1.5; }
+  &__text { font-size: 0.875rem; color: var(--c-muted); margin-top: 2px; }
+}
+

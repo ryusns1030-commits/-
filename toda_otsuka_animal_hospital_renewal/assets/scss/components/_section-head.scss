@@ -1,0 +1,30 @@
+@use "../abstracts/mixins" as m;
+
+.section-head {
+  margin-bottom: 28px;
+  @include m.mq(md) { margin-bottom: 44px; }
+  &--center { text-align: center; }
+
+  &__en {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--c-main);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  &__title {
+    font-size: 1.5rem;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    @include m.mq(md) { font-size: 2rem; }
+  }
+  &__lead {
+    margin-top: 12px;
+    color: var(--c-muted);
+    font-size: 0.9375rem;
+    @include m.mq(md) { font-size: 1rem; }
+  }
+}

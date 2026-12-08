@@ -1,0 +1,24 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+
+.greeting {
+  display: grid;
+  gap: 24px;
+  @include m.mq(md) { grid-template-columns: 280px 1fr; gap: 48px; align-items: start; }
+
+  &__photo {
+    max-width: 260px;
+    margin-inline: auto;
+    border-radius: t.$radius-l;
+    overflow: hidden;
+    background: var(--c-bg);
+    aspect-ratio: 3 / 4;
+    box-shadow: var(--shadow-s);
+    img { width: 100%; height: 100%; object-fit: cover; }
+    @include m.mq(md) { max-width: none; }
+  }
+  &__caption { margin-top: 12px; text-align: center; }
+  &__role { font-size: 0.8125rem; color: var(--c-muted); }
+  &__name { font-size: 1.25rem; font-weight: 700; letter-spacing: .12em; }
+  &__body { display: grid; gap: 1.2em; font-size: 0.9375rem; @include m.mq(md) { font-size: 1rem; } }
+}

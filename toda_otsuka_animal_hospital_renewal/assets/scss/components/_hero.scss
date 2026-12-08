@@ -1,0 +1,133 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+
+.hero {
+  background: var(--c-bg);
+  overflow: hidden;
+
+  &__inner {
+    display: grid;
+    gap: 24px;
+    padding-block: 20px 36px;
+    @include m.mq(lg) {
+      grid-template-columns: 1fr 1.15fr;
+      align-items: center;
+      gap: 56px;
+      padding-block: 64px;
+    }
+  }
+  &__body { order: 2; @include m.mq(lg) { order: 1; } }
+  &__media { order: 1; @include m.mq(lg) { order: 2; } }
+
+  &__area {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--c-main-dark);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    border: 1px solid var(--c-sub);
+  }
+  &__title {
+    font-size: 1.75rem;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    @include m.mq(md) { font-size: 2.375rem; }
+    @include m.mq(xl) { font-size: 2.625rem; }
+  }
+  &__lead {
+    margin-top: 14px;
+    font-size: 0.9375rem;
+    color: var(--c-muted);
+    @include m.mq(md) { font-size: 1.0625rem; }
+  }
+  &__actions { margin-top: 24px; }
+
+  // 1院ページ：写真
+  &__photo {
+    border-radius: t.$radius-l;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    aspect-ratio: 16 / 9;
+    background: #fff;
+    @include m.mq(md) { aspect-ratio: 4 / 3; }
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  // 共通トップ：2院写真
+  &__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    @include m.mq(md) { gap: 16px; }
+  }
+  &__pair-item {
+    position: relative;
+    display: block;
+    border-radius: t.$radius-l;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    background: #fff;
+    @include m.mq(md) { aspect-ratio: 4 / 5; }
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    &:hover img { transform: scale(1.03); }
+  }
+  &__pair-label {
+    position: absolute;
+    left: 8px; right: 8px; bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px;
+    border-radius: t.$radius-m;
+    background: rgb(255 255 255 / 94%);
+    border-left: 5px solid var(--c-main);
+    font-weight: 700;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    @include m.mq(md) { left: 14px; right: 14px; bottom: 14px; font-size: 1rem; padding: 12px 16px; }
+    small { font-size: 0.6875rem; font-weight: 500; color: var(--c-muted); @include m.mq(md) { font-size: 0.8125rem; } }
+  }
+}
+
+// ヒーロー直下のクイックリンク（電話予約 / 診療時間 / アクセス）
+.quick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  @include m.mq(md) { gap: 12px; }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 76px;
+    padding: 10px 6px;
+    border-radius: t.$radius-m;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    text-align: center;
+    box-shadow: var(--shadow-s);
+    @include m.mq(md) { flex-direction: row; gap: 10px; font-size: 0.9375rem; min-height: 64px; }
+    &:hover { border-color: var(--c-main); }
+    svg { width: 24px; height: 24px; color: var(--c-main); flex-shrink: 0; }
+    &--tel {
+      background: var(--c-main);
+      border-color: var(--c-main);
+      color: #fff;
+      svg { color: #fff; }
+      &:hover { background: var(--c-main-dark); }
+    }
+  }
+  &__num { display: block; font-size: 0.6875rem; font-weight: 500; opacity: .92; @include m.mq(md) { font-size: 0.8125rem; } }
+}

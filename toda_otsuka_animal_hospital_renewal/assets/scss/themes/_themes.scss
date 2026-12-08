@@ -1,0 +1,15 @@
+@use "sass:map";
+@use "../abstracts/tokens" as t;
+
+// body に .theme-xxx を付けるだけで配色が切り替わる
+@each $name, $c in t.$themes {
+  .theme-#{$name},
+  .is-#{$name} {
+    --c-main: #{map.get($c, main)};
+    --c-main-dark: #{map.get($c, main-dark)};
+    --c-sub: #{map.get($c, sub)};
+    --c-bg: #{map.get($c, bg)};
+    --c-text: #{map.get($c, text)};
+    --c-accent: #{map.get($c, accent)};
+  }
+}
